@@ -1,7 +1,7 @@
 'use client'
 
 import { compact, debounce, uniqBy } from 'lodash'
-import { useCallback, useMemo, useReducer, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
 
 const NUMBER_SOURCES = 2
 
@@ -271,6 +271,7 @@ const useDocsSearch = () => {
   }, [])
 
   const debouncedSearch = useMemo(() => debounce(handleSearch, 150), [handleSearch])
+  useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch])
 
   const resetSearch = useCallback(() => {
     key.current += 1
