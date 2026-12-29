@@ -1,0 +1,52 @@
+---
+title: 'Migrate from Auth Helpers to SSR'
+description: 'Replace the Supabase Auth Helpers packages with @supabase/ssr, then set up browser and server clients that keep the Auth session in cookies in your framework.'
+sidebar_label: 'Migrate from Auth Helpers'
+---
+
+The `@supabase/ssr` package takes the core concepts of the Auth Helpers and makes them available to any JavaScript framework. This page shows how to migrate from the Auth Helpers packages to `@supabase/ssr`.
+
+## Replace the Supabase packages [#replacing-supabase-packages]
+
+<Tabs scrollable size="small" type="underlined" defaultActiveId="nextjs" queryGroup="framework">
+
+<TabPanel id="nextjs" label="Next.js">
+
+```bash
+npm uninstall @supabase/auth-helpers-nextjs
+```
+
+</TabPanel>
+<TabPanel id="sveltekit" label="SvelteKit">
+
+```bash
+npm uninstall @supabase/auth-helpers-sveltekit
+```
+
+</TabPanel>
+<TabPanel id="remix" label="Remix">
+
+```bash
+npm uninstall @supabase/auth-helpers-remix
+```
+
+</TabPanel>
+</Tabs>
+
+```bash
+npm install @supabase/ssr
+```
+
+## Create a client [#creating-a-client]
+
+The `@supabase/ssr` package exports two functions for creating a [Supabase client](/docs/reference/javascript/introduction). Use `createBrowserClient` in code that runs in the browser, and `createServerClient` in code that runs on the server.
+
+For examples in your framework, see [Create a Supabase client for SSR](/docs/guides/auth/server-side/creating-a-client). For more migration steps in Next.js, see [How to migrate from Supabase Auth Helpers to the SSR package](/kb/troubleshooting/how-to-migrate-from-supabase-auth-helpers-to-ssr-package-5NRunM).
+
+## Next steps
+
+After you migrate, add a sign-in method or read how the session flows:
+
+- [Password-based Auth](/docs/guides/auth/passwords): sign users up and in with an email or phone number and a password.
+- [Social sign-in](/docs/guides/auth/social-sign-in): sign users in with an OAuth provider, such as Google or GitHub.
+- [Advanced guide](/docs/guides/auth/server-side/advanced-guide): learn how `@supabase/ssr` keeps the session in cookies, and how to cache responses safely behind a CDN.

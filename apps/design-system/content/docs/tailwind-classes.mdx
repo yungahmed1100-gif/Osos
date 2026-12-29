@@ -1,0 +1,165 @@
+---
+title: Tailwind Classes
+description: Theming support for Tailwind classes.
+---
+
+Supabase uses Tailwind classes that in turn use CSS properties.
+This is to support the concept of theming, so that:
+
+1. We can update themes from one place.
+2. We can offer custom or additional themes in the future.
+
+## Primitives
+
+We define primitive color values using these tokens:
+
+- `background`
+- `foreground`
+- `border`
+- `brand`
+- `warning`
+- `destructive`
+
+These values are exported from Figma as a .json file and transformed into Tailwind utilities through some scripts under `packages/ui/internals/tokens`.
+
+Any of these colors are available on any Tailwind utility that accepts color. For example:
+
+```jsx
+<>
+  <span className="text-foreground">Default text</span>
+  <span className="text-foreground-light">Light text</span>
+  <span className="text-warning">Warning</span>
+  <span className="text-warning-500">Warning 500</span>
+</>
+```
+
+<ComponentPreview name="color-usage-surface-studio" padded={false} showDottedGrid={false} />
+
+## Shorthands
+
+Some utilities let you omit a repeated prefix. For example, `border-strong` and `border-border-strong` both use `--border-strong`.
+
+## Mixing colors
+
+Even with shorthands, remember you can use any color. For example, `foreground-light` can also be applied on borders and backgrounds as `border-foreground-light` and `bg-foreground-light`, if needed.
+Similarly, background and border primitives can be used on other Tailwind utilities.
+
+```jsx
+<>
+  <span className="text-foreground-light">Light text</span>
+  <div className="bg-foreground-light">The same color as a background</div>
+</>
+```
+
+## Opacity support
+
+Add an opacity modifier to a color utility. For example, `bg-foreground/50` sets the background color to 50% opacity.
+
+```jsx
+<div className="flex gap-3">
+  <div className="w-4 h-4 rounded-full bg-foreground"></div>
+  <div className="w-4 h-4 rounded-full bg-foreground/90"></div>
+  <div className="w-4 h-4 rounded-full bg-foreground/80"></div>
+  <div className="w-4 h-4 rounded-full bg-foreground/75"></div>
+  <div className="w-4 h-4 rounded-full bg-foreground/50"></div>
+</div>
+```
+
+## Usage
+
+The following Tailwind classes are a combination of Tailwind utilities and our primitives.
+
+Note that the shade of the `DEFAULT` value on each scale pattern is variable. Sometimes it is fixed at a particular shade (such as `500` or `600`), but only when contrast is sufficient.
+
+### Foreground (Text)
+
+| Value                  | Usage                                  |
+| ---------------------- | -------------------------------------- |
+| `foreground-{DEFAULT}` | Default text (**DEFAULT** is optional) |
+| `foreground-light`     | Light text                             |
+| `foreground-lighter`   | Lighter text                           |
+| `foreground-muted`     | Muted text                             |
+
+Examples:
+
+```jsx
+<>
+  <div className="text-foreground">Default text</div>
+  <div className="text-foreground-light">Light text</div>
+  <div className="text-foreground-lighter">Lighter text</div>
+  <div className="text-foreground-muted">Muted text</div>
+  <div className="bg-foreground-light" />
+</>
+```
+
+---
+
+### Background
+
+Choose a background class based on the role of the surface.
+
+| Class           | Usage                                        |
+| --------------- | -------------------------------------------- |
+| `bg-background` | Page background                              |
+| `bg-card`       | Panel that groups related content            |
+| `bg-muted`      | Translucent background for secondary details |
+| `bg-popover`    | Floating panel                               |
+| `bg-accent`     | Hover or selected state                      |
+
+---
+
+### Border
+
+| Value                     | Usage                                    |
+| ------------------------- | ---------------------------------------- |
+| `border-{DEFAULT}`        | Default border (**DEFAULT** is optional) |
+| `border-secondary`        | Secondary border                         |
+| `border-alternative`      | Alternative border (inverted)            |
+| `border-overlay`          | Overlays, Dropdowns, Popovers            |
+| `border-control`          | Inputs, Radios, Checkboxes               |
+| `border-strong`           | Hover, Focus                             |
+| `border-stronger`         | Highlighted border                       |
+| `border-button-{DEFAULT}` | Button default border                    |
+| `border-button-hover`     | Button default border hover              |
+
+Examples:
+
+```
+border-overlay
+border-alternative
+text-border-control
+```
+
+### Brand
+
+| Value     |
+| --------- |
+| `200`     |
+| `300`     |
+| `400`     |
+| `500`     |
+| `DEFAULT` |
+| `600`     |
+| `button`  |
+
+### Destructive
+
+| Value     |
+| --------- |
+| `200`     |
+| `300`     |
+| `400`     |
+| `500`     |
+| `DEFAULT` |
+| `600`     |
+
+### Warning
+
+| Value     |
+| --------- |
+| `200`     |
+| `300`     |
+| `400`     |
+| `500`     |
+| `DEFAULT` |
+| `600`     |
