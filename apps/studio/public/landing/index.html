@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osos | The backend built for Oman</title>
+<meta name="description" content="Database, sign-in, file storage, functions and live updates in one platform, designed to run on infrastructure inside Oman.">
+<meta property="og:title" content="Osos | The backend built for Oman">
+<meta property="og:image" content="/img/osos-og.png">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="/favicon/favicon.ico">
+<link rel="preload" href="/landing/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing/landing.css">
+<script src="/landing/landing.js" defer></script>
+<noscript><style>.hide,#secB,#secC,#secD,.late{display:none}</style></noscript>
+</head>
+<body>
+<div id="track"></div>
+<main id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <section class="blk" id="hero">
+    <div class="eyebrow hide" data-scr="BACKEND AS A SERVICE"><i></i><span>BACKEND AS A SERVICE</span></div>
+    <h1 class="h" aria-label="The Backend Built for Oman" data-lines="The Backend|Built for Oman"><span class="ln" aria-hidden="true">The Backend</span><span class="ln" aria-hidden="true">Built for Oman</span></h1>
+    <p class="p hide">Database, sign-in, file storage, functions and live updates in one platform. <br>Designed to run on infrastructure inside Oman.</p>
+    <p class="for hide">For government, regulated sectors, startups and SMEs</p>
+    <div class="btns">
+      <a class="btn pri hide" href="/project/default">OPEN DASHBOARD <b aria-hidden="true">+</b></a>
+      <a class="btn sec hide" href="#secB" data-goto="6.4">SEE THE PLATFORM</a>
+    </div>
+  </section>
+
+  <section class="blk" id="secB">
+    <div class="eyebrow" data-scr="THE PLATFORM"><i></i><span>THE PLATFORM</span></div>
+    <h2 class="h" aria-label="One Platform. Everything Your App Needs." data-lines="One Platform.|Everything Your App Needs."><span class="ln" aria-hidden="true">One Platform.</span><span class="ln" aria-hidden="true">Everything Your App Needs.</span></h2>
+    <p class="p">Postgres, authentication, storage and functions share a single project, <br>so your team builds the product, not the plumbing.</p>
+  </section>
+
+  <section class="blk" id="secC">
+    <div class="eyebrow" data-scr="DATA IN OMAN"><i></i><span>DATA IN OMAN</span></div>
+    <h2 class="h" aria-label="Your Data Belongs Close to Home" data-lines="Your Data Belongs|Close to Home"><span class="ln" aria-hidden="true">Your Data Belongs</span><span class="ln" aria-hidden="true">Close to Home</span></h2>
+  </section>
+
+  <section class="blk" id="secD">
+    <div class="eyebrow" data-scr="WHO IT IS FOR"><i></i><span>WHO IT IS FOR</span></div>
+    <h2 class="h" aria-label="Made for the Teams Building Oman" data-lines="Made for the Teams|Building Oman"><span class="ln" aria-hidden="true">Made for the Teams</span><span class="ln" aria-hidden="true">Building Oman</span></h2>
+    <ul class="aud">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M4.5 20h15M6 10v7M10 10v7M14 10v7M18 10v7"/></svg><h3>Government</h3><p>Run it on servers you choose, with open source code your own team can inspect.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6zM9 12l2 2 4-4"/></svg><h3>Regulated sectors</h3><p>Set who can read each row of data, and keep it where your rules need it to be.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg><h3>Startups</h3><p>Start with a database, sign-in and file storage, and spend your time on the product.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg><h3>SMEs</h3><p>Run your apps on one platform, without a separate tool for every part.</p></li>
+    </ul>
+  </section>
+
+  <div id="dashWrap" role="img" aria-label="Example of an Osos project overview with database size, users, files, functions, quick actions and recent activity"><div id="dash" aria-hidden="true">
+    <aside class="side">
+      <div class="logo"><svg viewBox="0 0 266 207" aria-hidden="true"><use href="#mark"/></svg>Osos</div>
+      <div class="mi on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</div>
+      <div class="mg">Build</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M6.5 6.5v7"/></svg>Tables</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="m5 6 2 2-2 2M8.5 10.5H11"/></svg>Queries</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><path d="M9 1 3 9h5l-1 6 6-8H8z"/></svg>Functions</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.2"/><path d="M5 5a4.2 4.2 0 0 0 0 6M11 5a4.2 4.2 0 0 1 0 6M2.8 2.8a7.4 7.4 0 0 0 0 10.4M13.2 2.8a7.4 7.4 0 0 1 0 10.4"/></svg>Live updates</div>
+      <div class="mg">Data</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5" ry="2"/><path d="M3 3.5v9c0 1.1 2.2 2 5 2s5-.9 5-2v-9M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>Database</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/></svg>Users</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H6l1.5 2h5A1.5 1.5 0 0 1 14 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5z"/></svg>Files</div>
+      <div class="mg">Manage</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><path d="M8 1.8 3 3.8v3.9c0 3 2 5.4 5 6.5 3-1.1 5-3.5 5-6.5V3.8zM5.8 8l1.6 1.6L10.4 6.6"/></svg>Health checks</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><path d="M2.6 12a6.2 6.2 0 1 1 10.8 0M8 10l2.6-3.4"/></svg>Performance</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><rect x="2" y="7" width="7" height="7" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><path d="M5.5 7v7M2 10.5h7"/></svg>Integrations</div>
+      <div class="mi"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6 5 5M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4"/></svg>Settings</div>
+    </aside>
+    <div class="main">
+      <div class="top"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M101 -30C190 -21 270 60 400 60"/><path d="M92 -20C190 -12 270 60 400 60"/><path d="M83 -10C190 -3 270 60 400 60"/><path d="M74 0C190 6 270 60 400 60"/><path d="M65 10C190 15 270 60 400 60" class="r"/><path d="M56 20C190 24 270 60 400 60"/><path d="M47 30C190 33 270 60 400 60"/><path d="M38 40C190 42 270 60 400 60"/><path d="M29 50C190 51 270 60 400 60"/><path d="M20 60C190 60 270 60 400 60"/><path d="M29 70C190 69 270 60 400 60"/><path d="M38 80C190 78 270 60 400 60"/><path d="M47 90C190 87 270 60 400 60"/><path d="M56 100C190 96 270 60 400 60" class="r"/><path d="M65 110C190 105 270 60 400 60"/><path d="M74 120C190 114 270 60 400 60"/><path d="M83 130C190 123 270 60 400 60"/><path d="M92 140C190 132 270 60 400 60"/><path d="M101 150C190 141 270 60 400 60"/></svg><span><i class="dot"></i>Database connected</span><strong>Example Project</strong></div>
+      <div class="kpis">
+        <div class="kpi"><small><svg viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5" ry="2"/><path d="M3 3.5v9c0 1.1 2.2 2 5 2s5-.9 5-2v-9M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>Database</small><strong>2.4 <em>GB</em></strong></div>
+        <div class="kpi"><small><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/></svg>Users</small><strong>1,284</strong></div>
+        <div class="kpi"><small><svg viewBox="0 0 16 16"><path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H6l1.5 2h5A1.5 1.5 0 0 1 14 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5z"/></svg>Files</small><strong>3,120</strong></div>
+        <div class="kpi"><small><svg viewBox="0 0 16 16"><path d="M9 1 3 9h5l-1 6 6-8H8z"/></svg>Functions</small><strong>6</strong></div>
+      </div>
+      <div class="row">
+        <div class="card"><h5>Quick actions</h5><div class="opp">
+          <div><span class="th"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M6.5 6.5v7"/></svg></span><p>Create a table<small>Decide what your app stores</small></p><em>→</em></div>
+          <div><span class="th"><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/></svg></span><p>Manage users<small>See who can sign in</small></p><em>→</em></div>
+          <div><span class="th"><svg viewBox="0 0 16 16"><path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H6l1.5 2h5A1.5 1.5 0 0 1 14 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5z"/></svg></span><p>Store files<small>Create a bucket and upload</small></p><em>→</em></div>
+          <div><span class="th"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="m5 6 2 2-2 2M8.5 10.5H11"/></svg></span><p>Run a query<small>Ask your database with SQL</small></p><em>→</em></div>
+        </div></div>
+        <div class="card"><h5>Recent activity</h5>
+          <div class="news"><div><b></b><p>Database changed<small>create_orders</small></p><span>2 hours ago</span></div>
+          <div><b></b><p>Function updated<small>send-invoice</small></p><span>5 hours ago</span></div></div></div>
+      </div>
+      <div class="pay"><span class="ic"><svg viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="m5 6 2 2-2 2M8.5 10.5H11"/></svg></span><span class="t">Prompt your agent<small>Everything your agent needs to work on this project.</small></span><span class="rq">Copy prompt</span></div>
+    </div>
+  </div></div>
+
+  <section class="blk late" id="secE">
+    <div class="eyebrow" data-scr="TWO WAYS TO BUILD"><i></i><span>TWO WAYS TO BUILD</span></div>
+    <h2 class="h" aria-label="Pick SQL or TypeScript for Each Project" data-lines="Pick SQL or TypeScript|for Each Project"><span class="ln" aria-hidden="true">Pick SQL or TypeScript</span><span class="ln" aria-hidden="true">for Each Project</span></h2>
+    <ul class="types">
+      <li class="now"><h3>SQL</h3><em>Works today</em><p>For regulated teams, reports and existing systems</p><ul><li>Standard Postgres tables</li><li>Access rules on every row</li><li>Works with common reporting tools</li></ul></li>
+      <li class="ts"><h3>TypeScript</h3><em>Planned</em><p>For product teams and AI agents</p><ul><li>The whole backend in one language</li><li>Screens update by themselves when data changes</li><li>Each change is saved fully or not at all</li></ul></li>
+    </ul>
+    <p class="both"><b>The same for both:</b> one dashboard, designed for Omani hosting, with the same limits on AI agents</p>
+  </section>
+</main>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo hide" href="#hero" data-goto="3.2"><svg viewBox="0 0 266 207" aria-hidden="true"><defs><g id="mark"><rect x="111" width="155" height="58" rx="16" fill="#DB161B"/><path d="M72 75H182V96C182 117 166 133 148 133H72C63.2 133 56 125.8 56 117V91C56 82.2 63.2 75 72 75Z" fill="#DB161B"/><path d="M198 75H250C258.8 75 266 82.2 266 91V117C266 125.8 258.8 133 250 133H230C205.7 133 186 152.7 186 177V191C186 199.8 178.8 207 170 207H16C7.2 207 0 199.8 0 191V165C0 156.2 7.2 149 16 149H148C175.6 149 198 126.6 198 99V75Z" fill="#00843D"/></g></defs><use href="#mark"/></svg>Osos</a>
+  <div class="links hide"><a href="#secB" data-goto="6.4">PLATFORM</a><a href="#secC" data-goto="15.2">DATA IN OMAN</a><a href="#secD" data-goto="17.1">WHO IT'S FOR</a><a href="#dashWrap" data-goto="22.6">PREVIEW</a><a href="https://github.com/yungahmed1100-gif/Osos">SOURCE CODE</a></div>
+  <a class="navcta hide" href="/project/default">OPEN DASHBOARD</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Data residency: blocks outbound traffic from every service except the two entry points.
+#
+# Enable with: sh run.sh config add egress
+#
+# The default network becomes internal, so the database, webhooks, edge functions, Auth, Storage
+# and Studio cannot reach the internet. Only the API gateway and the connection pooler join the
+# `edge` network, because they publish ports.
+#
+# What stops working until you allow it:
+#   - Email: Auth must reach your SMTP server. Run a relay that joins both networks.
+#   - Edge functions that import from npm or JSR, or call external APIs.
+#   - Database webhooks to external URLs.
+#
+# If you use the caddy or nginx override, attach that service to `edge` too.
+# Keep the host firewall closed as well. This file is one layer, not the only one.
+
+services:
+  api-gw:
+    networks:
+      edge: {}
+
+  supavisor:
+    networks:
+      default: {}
+      edge: {}
+
+networks:
+  default:
+    internal: true
+  edge: {}

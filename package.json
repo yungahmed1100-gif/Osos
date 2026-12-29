@@ -1,0 +1,66 @@
+{
+  "name": "osos",
+  "description": "A backend platform for software hosted in Oman.",
+  "version": "0.0.0",
+  "author": "Osos",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "build": "turbo run build",
+    "build:studio": "turbo run build --filter=studio",
+    "build:studio:docker": "docker build . -f apps/studio/Dockerfile --target production -t osos-studio:local --build-arg NEXT_PUBLIC_STUDIO_AUTH_MODE=supabase --no-cache",
+    "clean": "turbo run clean && rimraf -G .turbo/cache && pnpm purge",
+    "dev": "turbo run dev",
+    "dev:studio": "turbo run dev --filter=studio",
+    "lint": "turbo run lint",
+    "typecheck": "turbo --continue typecheck",
+    "test:case-hazards": "node scripts/check-case-hazards.mjs",
+    "format:check": "oxfmt --check '{apps,packages}/**/*.{js,jsx,ts,tsx,css,md,mdx,json}'",
+    "format": "oxfmt '{apps,packages}/**/*.{js,jsx,ts,tsx,css,md,mdx,json}'",
+    "test:ui": "turbo run test --filter=ui",
+    "test:ui-patterns": "turbo run test --filter=ui-patterns",
+    "test:studio": "turbo run test --filter=studio",
+    "test:studio:watch": "turbo run test --filter=studio -- watch",
+    "e2e": "pnpm --prefix e2e/studio run e2e",
+    "e2e:ui": "pnpm --prefix e2e/studio run e2e:ui",
+    "api:codegen": "cd packages/api-types && pnpm run codegen",
+    "api:codegen:prod": "pnpm --filter=api-types run codegen:prod",
+    "api:verify-types": "pnpm --filter=api-types run verify-production-types",
+    "knip": "knip"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1041.0",
+    "@types/node": "catalog:",
+    "cn": "catalog:",
+    "jsdom": "^28.1.0",
+    "knip": "6.54.0",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "rimraf": "^6.0.0",
+    "supports-color": "^8.0.0",
+    "tailwindcss": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "2.11.10",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yungahmed1100-gif/Osos.git"
+  },
+  "engines": {
+    "pnpm": "12.21",
+    "node": "26.x"
+  },
+  "keywords": [
+    "postgres",
+    "backend",
+    "database",
+    "auth",
+    "storage",
+    "functions",
+    "oman"
+  ],
+  "packageManager": "pnpm@12.21.0"
+}
