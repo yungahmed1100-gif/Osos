@@ -34,7 +34,7 @@ function Wizard() {
     <>
       {/* Wizard layouts set the visual header but not the browser tab title. */}
       <title>{pageTitle}</title>
-      <meta name="description" content="Supabase Studio" />
+      <meta name="description" content="Osos Studio" />
       <ProjectCreationForm />
     </>
   )

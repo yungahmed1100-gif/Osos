@@ -58,8 +58,8 @@ export const THEME_OVERRIDE_DEFAULTS: Record<
   ThemeOverrideMode,
   Record<ThemeOverrideKey, number>
 > = {
-  dark: { primaryHue: 157.5, chroma: 0.005, contrast: 0.5, surface: 0.19, elevationStep: 0.025 },
-  light: { primaryHue: 157.5, chroma: 0, contrast: 0.53, surface: 0.995, elevationStep: 0.024 },
+  dark: { primaryHue: 150.58, chroma: 0.005, contrast: 0.5, surface: 0.19, elevationStep: 0.025 },
+  light: { primaryHue: 150.58, chroma: 0, contrast: 0.53, surface: 0.995, elevationStep: 0.024 },
 }
 
 export type ThemeOverrides = Partial<Record<ThemeOverrideKey, number>>

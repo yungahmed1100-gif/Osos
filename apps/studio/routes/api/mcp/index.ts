@@ -6,15 +6,17 @@ import { z } from 'zod'
 
 import { commaSeparatedStringIntoArray, zBooleanString } from '@/lib/api/apiHelpers'
 import { getSelfHostedPlatform } from '@/lib/api/self-hosted/mcp'
+import {
+  authorizeMcpRequest,
+  filterListedTools,
+  findBlockedToolCall,
+  isMcpDataAccessEnabled,
+  MCP_FEATURE_GROUPS,
+  withRedactedMigrationErrors,
+} from '@/lib/api/self-hosted/mcp-policy'
 import { DEFAULT_PROJECT } from '@/lib/constants/api'
 
-const supportedFeatureGroupSchema = z.enum([
-  'docs',
-  'database',
-  'development',
-  'debugging',
-  'feedback',
-])
+const supportedFeatureGroupSchema = z.enum(MCP_FEATURE_GROUPS)
 
 const mcpQuerySchema = z.object({
   features: z
@@ -36,7 +38,21 @@ const mcpQuerySchema = z.object({
     ),
 })
 
+const jsonRpcError = (id: unknown, code: number, message: string, status: number) =>
+  Response.json({ jsonrpc: '2.0', id, error: { code, message } }, { status })
+
 const POST = async ({ request }: { request: Request }) => {
+  const auth = authorizeMcpRequest(request.headers)
+  if (auth === 'disabled') {
+    return Response.json({ error: 'MCP is not enabled for this project' }, { status: 403 })
+  }
+  if (auth === 'unauthorized') {
+    return Response.json(
+      { error: 'A valid MCP access token is required' },
+      { status: 401, headers: { 'WWW-Authenticate': 'Bearer' } }
+    )
+  }
+
   const url = new URL(request.url)
   const query = Object.fromEntries(url.searchParams.entries())
   const { error, data } = mcpQuerySchema.safeParse(query)
@@ -48,10 +64,39 @@ const POST = async ({ request }: { request: Request }) => {
     })
   }
 
-  const { features, read_only } = data
-  const headers = request.headers
+  const { features = [...MCP_FEATURE_GROUPS], read_only } = data
 
-  const platform = getSelfHostedPlatform({ headers })
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return jsonRpcError(null, -32700, 'Parse error', 400)
+  }
+
+  const canReadData = isMcpDataAccessEnabled()
+  if (!canReadData) {
+    const blocked = findBlockedToolCall(body)
+    if (blocked) {
+      return jsonRpcError(
+        blocked.id,
+        -32602,
+        `Tool ${blocked.name} not found. This project does not let agents read data.`,
+        200
+      )
+    }
+  }
+
+  // The MCP token is for this endpoint only, so it is not forwarded to other services.
+  const headers = new Headers(request.headers)
+  headers.delete('authorization')
+
+  const selfHostedPlatform = getSelfHostedPlatform({ headers })
+  const platform = canReadData
+    ? selfHostedPlatform
+    : {
+        ...selfHostedPlatform,
+        database: withRedactedMigrationErrors(selfHostedPlatform.database!),
+      }
 
   try {
     const server = createSupabaseMcpServer({
@@ -67,7 +112,12 @@ const POST = async ({ request }: { request: Request }) => {
     })
 
     await server.connect(transport)
-    return await transport.handleRequest(request)
+    // Passing the parsed body means the checked message is the one that runs.
+    const response = await transport.handleRequest(request, { parsedBody: body })
+    const isJson = response.headers.get('content-type')?.includes('application/json')
+    if (canReadData || !isJson) return response
+
+    return Response.json(filterListedTools(await response.json()), { status: response.status })
   } catch (err) {
     // Errors at this point will be due to MCP setup issues. Subsequent
     // errors are handled at the JSON-RPC level inside the protocol.

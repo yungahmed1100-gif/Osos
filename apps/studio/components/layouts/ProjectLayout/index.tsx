@@ -308,7 +308,7 @@ export const ProjectLayout = forwardRef<HTMLDivElement, PropsWithChildren<Projec
     return (
       <>
         <title>{pageTitle}</title>
-        <meta name="description" content="Supabase Studio" />
+        <meta name="description" content="Osos Studio" />
         <div className="flex flex-row h-full w-full">
           <ResizablePanelGroup orientation="horizontal">
             {productMenu && sideBarIsOpen && (

@@ -43,7 +43,7 @@ function SelectOrganization() {
   return (
     <>
       <title>{pageTitle}</title>
-      <meta name="description" content="Supabase Studio" />
+      <meta name="description" content="Osos Studio" />
       <Header />
       <div className="flex w-full min-h-0 grow flex-col items-stretch">
         <PageHeader>

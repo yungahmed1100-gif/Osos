@@ -131,7 +131,7 @@ const AccountLayout = ({ children, title }: PropsWithChildren<AccountLayoutProps
   return (
     <>
       <title>{pageTitle}</title>
-      <meta name="description" content="Supabase Studio" />
+      <meta name="description" content="Osos Studio" />
       <div className={cn('flex flex-col w-screen h-[calc(100vh-48px)]')}>
         <WithSidebar backToDashboardURL={backToDashboardURL} sections={sections}>
           {children}

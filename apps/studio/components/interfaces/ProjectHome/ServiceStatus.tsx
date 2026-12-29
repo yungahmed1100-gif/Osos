@@ -23,7 +23,7 @@ import {
 } from '@/data/service-status/service-status-query'
 import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { useSelectedProjectQuery } from '@/hooks/misc/useSelectedProject'
-import { DOCS_URL } from '@/lib/constants'
+import { DOCS_URL, IS_PLATFORM } from '@/lib/constants'
 import { useGrant } from '@/lib/grants'
 
 const SERVICE_STATUS_THRESHOLD = 5 // minutes
@@ -170,7 +170,11 @@ export const ServiceStatus = () => {
   )
   const { data: edgeFunctionsStatus } = useEdgeFunctionServiceStatusQuery(
     { projectRef: ref },
-    { refetchInterval: (query) => (!query.state.data?.healthy ? 5000 : false) }
+    {
+      // The health check is a hosted-platform endpoint abroad, and it says nothing about this server.
+      enabled: IS_PLATFORM,
+      refetchInterval: (query) => (!query.state.data?.healthy ? 5000 : false),
+    }
   )
 
   const authStatus = status?.find((service) => service.name === 'auth')
@@ -252,7 +256,7 @@ export const ServiceStatus = () => {
           },
         ]
       : []),
-    ...(edgeFunctionsEnabled
+    ...(IS_PLATFORM && edgeFunctionsEnabled
       ? [
           {
             name: 'Edge Functions',

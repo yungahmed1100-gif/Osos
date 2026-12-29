@@ -133,7 +133,7 @@ const OrganizationLayoutContent = ({
       {pageTitle && (
         <>
           <title>{pageTitle}</title>
-          <meta name="description" content="Supabase Studio" />
+          <meta name="description" content="Osos Studio" />
         </>
       )}
       {selectedOrganization && bannerConfig && !isBannerDismissed && (

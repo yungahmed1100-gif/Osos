@@ -750,34 +750,17 @@ resources:
                           envoy.filters.http.rbac:
                             '@type': >-
                               type.googleapis.com/envoy.extensions.filters.http.rbac.v3.RBACPerRoute
-                            # Block access to /mcp by default
+                            # Studio checks the MCP access token (OSOS_MCP_TOKEN) and answers
+                            # 403 while it is unset, so the gateway lets the request through.
                             rbac:
                               rules:
-                                action: DENY
+                                action: ALLOW
                                 policies:
-                                  deny_all:
+                                  allow_all:
                                     permissions:
                                       - any: true
                                     principals:
                                       - any: true
-                            # Enable local access (danger zone!)
-                            # 1. Comment out the 'rbac' block above.
-                            # 2. Uncomment and adjust the 'rbac' block below.
-                            # 3. Add or adjust your local IPs in 'principals'.
-                            #rbac:
-                            #  rules:
-                            #    action: ALLOW
-                            #    policies:
-                            #      allow_local:
-                            #        permissions:
-                            #          - any: true
-                            #        principals:
-                            #          - direct_remote_ip:
-                            #              address_prefix: 127.0.0.1
-                            #              prefix_len: 32
-                            #          - direct_remote_ip:
-                            #              address_prefix: ::1
-                            #              prefix_len: 128
 
                       - match:
                           prefix: /

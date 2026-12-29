@@ -14,7 +14,14 @@ services:
 
   studio:
     container_name: supabase-studio
-    image: supabase/studio:2026.12.21-sha-0ceff90
+    # Never use the stock supabase/studio image here. It has no MCP token check, and the gateway
+    # lets /mcp through because the Osos build does that check.
+    image: osos/studio:local
+    pull_policy: build
+    build:
+      context: ..
+      dockerfile: apps/studio/Dockerfile
+      target: production
     restart: unless-stopped
     init: true
     healthcheck:
@@ -49,7 +56,11 @@ services:
 
       DEFAULT_ORGANIZATION_NAME: ${STUDIO_DEFAULT_ORGANIZATION}
       DEFAULT_PROJECT_NAME: ${STUDIO_DEFAULT_PROJECT}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+
+      # MCP access for AI agents. Off until a token is set.
+      OSOS_MCP_TOKEN: ${OSOS_MCP_TOKEN:-}
+      OSOS_MCP_DATA_ACCESS: ${OSOS_MCP_DATA_ACCESS:-false}
 
       SUPABASE_URL: http://api-gw:8000
       SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL}

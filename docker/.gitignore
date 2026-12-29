@@ -24,3 +24,5 @@ backups
 !volumes/functions/main/events/
 volumes/functions/main/events/**
 !volumes/functions/main/events/index.ts
+!volumes/functions/main/vendor/
+!volumes/functions/main/vendor/**

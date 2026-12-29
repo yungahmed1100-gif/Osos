@@ -1,7 +1,7 @@
 {
-  "name": "Supabase Studio",
-  "short_name": "Supabase",
-  "description": "The Postgres Development Platform.",
+  "name": "Osos Studio",
+  "short_name": "Osos",
+  "description": "The backend platform hosted in Oman.",
   "display_override": [
     "minimal-ui"
   ],

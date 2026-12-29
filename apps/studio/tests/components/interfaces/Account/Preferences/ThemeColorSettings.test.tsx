@@ -84,7 +84,7 @@ describe('ThemeColorSettings', () => {
   it('previews and saves the spot color hue when the flag is on', async () => {
     customRender(<ThemeColorSettings />)
 
-    expect(screen.getByText('158°')).toBeInTheDocument()
+    expect(screen.getByText('151°')).toBeInTheDocument()
 
     const slider = screen.getByRole('slider', { name: 'Spot color' })
     fireEvent.click(slider)

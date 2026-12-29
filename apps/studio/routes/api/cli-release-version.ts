@@ -16,6 +16,9 @@ export const Route = createFileRoute('/api/cli-release-version')({
   server: {
     handlers: createApiHandlers({
       GET: async () => {
+        // Only the CLI has a version to compare. Other deployments must not contact GitHub.
+        if (!current) return Response.json({ current })
+
         try {
           const { tag_name: latest, published_at }: GitHubRepositoryRelease = await fetch(
             'https://api.github.com/repos/supabase/cli/releases/latest'

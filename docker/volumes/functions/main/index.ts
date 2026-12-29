@@ -1,4 +1,4 @@
-import * as jose from 'jsr:@panva/jose@6'
+import * as jose from './vendor/jose.js'
 import { emitLog, logInternal } from './logging.ts'
 import { startMemoryPressureLoop } from './memory-pressure.ts'
 import { handleMetricsRequest } from './metrics.ts'

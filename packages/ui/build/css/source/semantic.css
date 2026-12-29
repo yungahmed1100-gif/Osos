@@ -16,7 +16,7 @@
    *   light offset 180 → complementary canvas tint (brand green → rose)
    * Themes can still set --surface-hue directly to break the link.
    */
-  --hue: 157.5;
+  --hue: 150.58;
   --primary-hue: var(--hue);
   --surface-hue-offset: 0;
   --surface-hue: calc(var(--primary-hue) + var(--surface-hue-offset));
@@ -104,7 +104,7 @@
    * (matching the "no additional charge" badge); like the others it pulls a touch
    * with the brand --primary-hue but clamps so it always reads violet.
    */
-  --brand-hue-reference: 157.5;
+  --brand-hue-reference: 150.58;
   --status-hue-pull: 0.15;
   --warning-hue: clamp(
     65,
@@ -196,7 +196,8 @@
     min(var(--surface), var(--foreground-lightness)) calc(var(--chroma) * 0.45) var(--primary-hue)
   );
 
-  --primary-solid: oklch(0.43627 0.11 var(--primary-hue));
+  /* Oman Green, #00843D. White text on it has a 4.8:1 contrast ratio. */
+  --primary-solid: oklch(0.5364 0.1457 var(--primary-hue));
   --primary-solid-hover: oklch(
     from var(--primary-solid)
       calc(
@@ -205,7 +206,7 @@
       )
       c h
   );
-  --primary-solid-foreground: oklch(0.95 0.00275 var(--primary-hue));
+  --primary-solid-foreground: oklch(1 0 var(--primary-hue));
 
   --secondary: oklch(
     from var(--background) calc(l + var(--elevation-step) * var(--elevation-3)) c h

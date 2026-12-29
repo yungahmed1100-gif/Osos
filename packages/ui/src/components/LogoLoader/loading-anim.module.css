@@ -1,13 +1,28 @@
-.loading path {
-  stroke-dasharray: 30 220;
-  animation: dash 1.15s cubic-bezier(0.39, 0.29, 0.5, 0.59) infinite both;
+/* The blocks light up from the base upward, like a foundation being laid. */
+.loading > * {
+  animation: lay 1.2s ease-in-out infinite both;
 }
 
-@keyframes dash {
-  from {
-    stroke-dashoffset: 52;
+.loading > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loading > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes lay {
+  0%,
+  100% {
+    opacity: 0.25;
   }
-  to {
-    stroke-dashoffset: 280;
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading > * {
+    animation: none;
   }
 }
