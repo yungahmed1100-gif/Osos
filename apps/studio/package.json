@@ -58,7 +58,7 @@
     "@monaco-editor/react": "catalog:",
     "@number-flow/react": "^0.3.2",
     "@radix-ui/react-use-escape-keydown": "^1.1.1",
-    "@react-pdf/renderer": "^4.9.0",
+    "@react-pdf/renderer": "^4.9.2",
     "@sentry/react": "^10.75.2",
     "@sentry/tanstackstart-react": "catalog:",
     "@smithy/property-provider": "^4.0.4",
